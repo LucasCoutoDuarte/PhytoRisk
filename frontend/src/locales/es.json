@@ -15,11 +15,37 @@
     "empty": "No se encontró ningún municipio"
   },
   "controls": { "crop": "Cultivo", "presets": "Regiones predefinidas" },
-  "crops": { "soybean": "Soja", "wheat": "Trigo", "coffee": "Café" },
+  "crops": {
+    "soybean": "Soja",
+    "corn": "Maíz",
+    "sugarcane": "Caña de azúcar",
+    "coffee": "Café",
+    "cotton": "Algodón",
+    "orange": "Naranja",
+    "rice": "Arroz",
+    "cassava": "Yuca",
+    "banana": "Banano",
+    "tobacco": "Tabaco",
+    "cocoa": "Cacao",
+    "tomato": "Tomate",
+    "bean": "Frijol",
+    "wheat": "Trigo"
+  },
   "diseases": {
     "asian_rust": "Roya asiática",
-    "leaf_spot": "Manchas foliares / Alternaria",
-    "rust_cercospora": "Roya / Cercosporiosis"
+    "turcicum_blight": "Tizón foliar (Turcicum)",
+    "orange_rust": "Roya naranja",
+    "rust_cercospora": "Roya / Cercosporiosis",
+    "ramularia": "Mancha de ramularia",
+    "citrus_black_spot": "Mancha negra de los cítricos",
+    "rice_blast": "Piricularia",
+    "brown_leaf_spot": "Mancha parda",
+    "black_sigatoka": "Sigatoka negra",
+    "blue_mould": "Moho azul",
+    "witches_broom": "Escoba de bruja",
+    "late_blight": "Tizón tardío",
+    "white_mould": "Moho blanco",
+    "leaf_spot": "Manchas foliares / Alternaria"
   },
   "levels": { "low": "Bajo", "moderate": "Moderado", "high": "Alto", "critical": "Crítico" },
   "etl": {

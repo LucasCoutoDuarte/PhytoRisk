@@ -15,11 +15,37 @@
     "empty": "Nenhum município encontrado"
   },
   "controls": { "crop": "Cultura", "presets": "Regiões prontas" },
-  "crops": { "soybean": "Soja", "wheat": "Trigo", "coffee": "Café" },
+  "crops": {
+    "soybean": "Soja",
+    "corn": "Milho",
+    "sugarcane": "Cana-de-açúcar",
+    "coffee": "Café",
+    "cotton": "Algodão",
+    "orange": "Laranja",
+    "rice": "Arroz",
+    "cassava": "Mandioca",
+    "banana": "Banana",
+    "tobacco": "Fumo",
+    "cocoa": "Cacau",
+    "tomato": "Tomate",
+    "bean": "Feijão",
+    "wheat": "Trigo"
+  },
   "diseases": {
     "asian_rust": "Ferrugem asiática",
-    "leaf_spot": "Manchas foliares / Alternaria",
-    "rust_cercospora": "Ferrugem / Cercosporiose"
+    "turcicum_blight": "Helmintosporiose",
+    "orange_rust": "Ferrugem alaranjada",
+    "rust_cercospora": "Ferrugem / Cercosporiose",
+    "ramularia": "Mancha de ramulária",
+    "citrus_black_spot": "Pinta preta",
+    "rice_blast": "Brusone",
+    "brown_leaf_spot": "Mancha parda",
+    "black_sigatoka": "Sigatoka negra",
+    "blue_mould": "Mofo azul",
+    "witches_broom": "Vassoura-de-bruxa",
+    "late_blight": "Requeima",
+    "white_mould": "Mofo branco",
+    "leaf_spot": "Manchas foliares / Alternaria"
   },
   "levels": { "low": "Baixo", "moderate": "Moderado", "high": "Alto", "critical": "Crítico" },
   "etl": {

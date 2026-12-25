@@ -5,7 +5,11 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, PlainSerializer
 
-Crop = Literal["soybean", "wheat", "coffee"]
+# Kept in step with agronomy_models.CROP_PROFILES by test_profiles_match_the_api_contract.
+Crop = Literal[
+    "soybean", "corn", "sugarcane", "coffee", "cotton", "orange", "rice",
+    "cassava", "banana", "tobacco", "cocoa", "tomato", "bean", "wheat",
+]  # fmt: skip
 RiskLevel = Literal["low", "moderate", "high", "critical"]
 SprayStatus = Literal["ideal", "caution", "unsuitable"]
 

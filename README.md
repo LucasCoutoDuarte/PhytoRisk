@@ -59,11 +59,22 @@ Every threshold is a field of a dataclass in [`agronomy_models.py`](backend/app/
 
 Risk levels: Low below 25, Moderate from 25, High from 50, Critical from 75.
 
-| Crop / disease | Optimum T | T limits | Wmin / Wopt | Tbase |
-|---|---|---|---|---|
-| Soybean, Asian rust | 18-26 °C | 10-32 °C | 6 / 12 h | 10 °C |
-| Wheat, leaf spot / Alternaria | 20-28 °C | 10-35 °C | 8 / 18 h | 5 °C |
-| Coffee, leaf rust / Cercospora | 18-24 °C | 12-30 °C | 6 / 14 h, daytime hours count half | 10.5 °C |
+| Crop | Disease | Optimum T | T limits | Wmin / Wopt | Tbase |
+|---|---|---|---|---|---|
+| Soybean | Asian rust (*Phakopsora pachyrhizi*) | 18-26 °C | 10-32 °C | 6 / 12 h | 10 °C |
+| Corn | Northern leaf blight (*Exserohilum turcicum*) | 18-27 °C | 10-33 °C | 6 / 12 h | 10 °C |
+| Sugarcane | Orange rust (*Puccinia kuehnii*) | 20-25 °C | 12-32 °C | 8 / 14 h | 18 °C |
+| Coffee | Leaf rust / Cercospora (*Hemileia vastatrix*) | 18-24 °C | 12-30 °C | 6 / 14 h ×0.5 by day | 10.5 °C |
+| Cotton | Ramularia leaf spot (*Ramularia areola*) | 25-30 °C | 12-35 °C | 8 / 16 h | 15 °C |
+| Orange | Citrus black spot (*Phyllosticta citricarpa*) | 24-29 °C | 15-35 °C | 10 / 18 h | 13 °C |
+| Rice | Blast (*Pyricularia oryzae*) | 24-28 °C | 12-33 °C | 8 / 14 h | 10 °C |
+| Cassava | Brown leaf spot (*Cercosporidium henningsii*) | 22-28 °C | 14-35 °C | 8 / 16 h | 13 °C |
+| Banana | Black Sigatoka (*Pseudocercospora fijiensis*) | 25-28 °C | 15-35 °C | 8 / 16 h | 14 °C |
+| Tobacco | Blue mould (*Peronospora tabacina*) | 15-23 °C | 5-30 °C | 6 / 12 h ×0.6 by day | 10 °C |
+| Cocoa | Witches' broom (*Moniliophthora perniciosa*) | 23-27 °C | 15-32 °C | 8 / 16 h ×0.7 by day | 18 °C |
+| Tomato | Late blight (*Phytophthora infestans*) | 15-23 °C | 5-28 °C | 6 / 10 h | 10 °C |
+| Common bean | White mould (*Sclerotinia sclerotiorum*) | 13-24 °C | 5-30 °C | 8 / 16 h | 10 °C |
+| Wheat | Leaf spot / Alternaria (*Drechslera tritici-repentis*) | 20-28 °C | 10-35 °C | 8 / 18 h | 5 °C |
 
 | Spraying | Wind | Delta T | Rain |
 |---|---|---|---|
@@ -71,7 +82,11 @@ Risk levels: Low below 25, Moderate from 25, High from 50, Critical from 75.
 | Unsuitable | under 1 or over 15 km/h | under 1 or over 10 °C | over 0.1 mm |
 | Caution | anything else | anything else | |
 
-> **Limits of the models.** The indices are heuristics for decision support. The temperature limits, wetness ramps and alert cut-offs have not been calibrated against field trials. The water balance uses ET0 without a crop coefficient. Nothing here replaces an agronomist.
+> **Limits of the models.** The indices are heuristics for decision support. Each crop is paired
+> with the foliar disease whose infection depends most directly on leaf wetness and temperature;
+> other diseases, pests and the crop's growth stage are not modelled. The ranges come from
+> published literature per pathogen, but the limits, wetness ramps and alert cut-offs have **not**
+> been calibrated against field trials, so tune them with local scouting data before trusting them. The water balance uses ET0 without a crop coefficient. Nothing here replaces an agronomist.
 
 ## Running it
 
@@ -136,7 +151,8 @@ curl -X POST http://localhost:8000/api/v1/etl/sync
 | `GET /api/v1/export?lat=&lon=&crop=&format=csv\|json` | Processed daily dataset |
 | `GET /api/v1/health` | Liveness and database check |
 
-`crop` is `soybean`, `wheat` or `coffee`.
+`crop` is any id from the table above: `soybean`, `corn`, `sugarcane`, `coffee`, `cotton`,
+`orange`, `rice`, `cassava`, `banana`, `tobacco`, `cocoa`, `tomato`, `bean` or `wheat`.
 
 ## Project structure
 
@@ -161,13 +177,14 @@ frontend/
 
 ## Resumo em português
 
-O **PhytoRisk** monitora risco fitossanitário e climático a partir de dados públicos da Open-Meteo, sem chave de API. Um pipeline ETL coleta 7 dias de histórico e 7 de previsão, trata as séries com Pandas e as grava em SQLite. O motor agronômico calcula molhamento foliar, risco de doença para soja, trigo e café, balanço hídrico, graus-dia e janela de pulverização. O painel em React mostra mapa, gráficos e alertas em português, inglês e espanhol.
+O **PhytoRisk** monitora risco fitossanitário e climático a partir de dados públicos da Open-Meteo, sem chave de API. Um pipeline ETL coleta 7 dias de histórico e 7 de previsão, trata as séries com Pandas e as grava em SQLite. O motor agronômico calcula molhamento foliar, risco de doença para as 13 culturas de maior valor de produção do Brasil mais o trigo, balanço hídrico, graus-dia e janela de pulverização. O painel em React mostra mapa, gráficos e alertas em português, inglês e espanhol.
 
 Se a Open-Meteo falhar, o painel continua funcionando com o último snapshot salvo e avisa o usuário.
 
 Para rodar: `docker compose up --build` e abra <http://localhost:8080>.
 
-Os índices são heurísticas de apoio à decisão, sem calibração em campo, e não substituem um engenheiro agrônomo.
+Cada cultura é associada à doença foliar mais dependente de molhamento e temperatura. Os índices são
+heurísticas de apoio à decisão, sem calibração em campo, e não substituem um engenheiro agrônomo.
 
 ## Data
 

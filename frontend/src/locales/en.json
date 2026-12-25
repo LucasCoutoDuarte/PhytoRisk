@@ -15,11 +15,37 @@
     "empty": "No city found"
   },
   "controls": { "crop": "Crop", "presets": "Preset regions" },
-  "crops": { "soybean": "Soybean", "wheat": "Wheat", "coffee": "Coffee" },
+  "crops": {
+    "soybean": "Soybean",
+    "corn": "Corn",
+    "sugarcane": "Sugarcane",
+    "coffee": "Coffee",
+    "cotton": "Cotton",
+    "orange": "Orange",
+    "rice": "Rice",
+    "cassava": "Cassava",
+    "banana": "Banana",
+    "tobacco": "Tobacco",
+    "cocoa": "Cocoa",
+    "tomato": "Tomato",
+    "bean": "Common bean",
+    "wheat": "Wheat"
+  },
   "diseases": {
     "asian_rust": "Asian soybean rust",
-    "leaf_spot": "Leaf spot / Alternaria",
-    "rust_cercospora": "Leaf rust / Cercospora"
+    "turcicum_blight": "Northern leaf blight",
+    "orange_rust": "Orange rust",
+    "rust_cercospora": "Leaf rust / Cercospora",
+    "ramularia": "Ramularia leaf spot",
+    "citrus_black_spot": "Citrus black spot",
+    "rice_blast": "Rice blast",
+    "brown_leaf_spot": "Brown leaf spot",
+    "black_sigatoka": "Black Sigatoka",
+    "blue_mould": "Blue mould",
+    "witches_broom": "Witches' broom",
+    "late_blight": "Late blight",
+    "white_mould": "White mould",
+    "leaf_spot": "Leaf spot / Alternaria"
   },
   "levels": { "low": "Low", "moderate": "Moderate", "high": "High", "critical": "Critical" },
   "etl": {

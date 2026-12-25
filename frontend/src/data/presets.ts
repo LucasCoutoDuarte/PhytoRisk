@@ -1,6 +1,4 @@
-import type { Crop, Preset } from "../types";
-
-export const CROPS: readonly Crop[] = ["soybean", "wheat", "coffee"];
+import type { Preset } from "../types";
 
 /** Mirrors backend/app/services/presets.py, so the presets work before the API answers. */
 const SORRISO: Preset = {

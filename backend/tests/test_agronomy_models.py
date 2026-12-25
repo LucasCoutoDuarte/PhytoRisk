@@ -1,12 +1,15 @@
 from datetime import datetime
+from typing import get_args
 
 import numpy as np
 import pandas as pd
 import pytest
 
+from app.schemas import Crop
 from app.services import agronomy_models as agro
 
 SOY, WHEAT, COFFEE = (agro.CROP_PROFILES[crop] for crop in ("soybean", "wheat", "coffee"))
+ALL_PROFILES = list(agro.CROP_PROFILES.values())
 
 
 def wet_series(wet: list[bool], temperature: float = 22.0, start="2026-01-10 18:00"):
@@ -17,6 +20,35 @@ def wet_series(wet: list[bool], temperature: float = 22.0, start="2026-01-10 18:
 def spray_frame(wind=6.0, dt=5.0, rain=0.0, hours=1):
     index = pd.date_range("2026-01-10 06:00", periods=hours, freq="h")
     return pd.DataFrame({"wind_speed_10m": wind, "delta_t": dt, "precipitation": rain}, index=index)
+
+
+# ------------------------------------------------------------------------ crop catalogue
+def test_profiles_match_the_api_contract():
+    """The Crop literal is what the API validates against; it must list every profile."""
+    assert set(get_args(Crop)) == set(agro.CROP_PROFILES)
+
+
+@pytest.mark.parametrize("profile", ALL_PROFILES, ids=lambda profile: profile.crop)
+def test_every_profile_is_internally_consistent(profile):
+    assert profile.temp_min <= profile.temp_opt_low <= profile.temp_opt_high <= profile.temp_max
+    assert 0 < profile.lwd_min < profile.lwd_opt
+    assert 0 < profile.daytime_weight <= 1
+    # The GDD base is a crop growth parameter and is unrelated to the disease range:
+    # several crops keep growing below the temperature at which their pathogen infects.
+    assert 0 < profile.gdd_base < 25
+    assert agro.CROP_PROFILES[profile.crop] is profile
+
+
+@pytest.mark.parametrize("profile", ALL_PROFILES, ids=lambda profile: profile.crop)
+def test_every_profile_peaks_inside_its_optimum_and_scores_zero_outside(profile):
+    """A wet period long enough, at the optimum, is critical; too cold or too hot is not."""
+    hours = [True] * (int(profile.lwd_opt) + 1)
+    optimum = (profile.temp_opt_low + profile.temp_opt_high) / 2
+    at_optimum = agro.hourly_infection_risk(wet_series(hours, optimum, "2026-01-10 19:00"), profile)
+    assert agro.risk_level(at_optimum["risk_score"].max()) == "critical"
+    for temperature in (profile.temp_min - 1, profile.temp_max + 1):
+        outside = agro.hourly_infection_risk(wet_series(hours, temperature), profile)
+        assert outside["risk_score"].max() == 0
 
 
 # ------------------------------------------------------------------ psychrometry and LWD

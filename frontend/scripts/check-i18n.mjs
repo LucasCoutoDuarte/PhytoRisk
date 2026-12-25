@@ -12,7 +12,15 @@ const flatten = (node, prefix = "") =>
 const placeholders = (text) => (text.match(/{{.*?}}/g) ?? []).sort().join();
 
 const reference = new Map(flatten(load("en")));
-const problems = [];
+
+// Every crop offered in the UI needs a name and a disease label in each locale.
+const cropsSource = readFileSync(new URL("../src/data/crops.ts", import.meta.url), "utf8");
+const crops = [...(cropsSource.match(/CROPS[^=]*=\s*\[([^\]]*)\]/)?.[1] ?? "").matchAll(/"(\w+)"/g)].map(
+  (match) => match[1],
+);
+if (crops.length === 0) throw new Error("No crops found in src/data/crops.ts");
+
+const problems = crops.filter((crop) => !reference.has(`crops.${crop}`)).map((crop) => `en: crop "${crop}" has no name`);
 for (const lang of ["pt", "es"]) {
   const entries = new Map(flatten(load(lang)));
   for (const key of new Set([...reference.keys(), ...entries.keys()])) {

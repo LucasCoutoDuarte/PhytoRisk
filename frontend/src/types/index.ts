@@ -1,8 +1,37 @@
-export type Crop = "soybean" | "wheat" | "coffee";
+// Mirrors the Crop literal in backend/app/schemas.py.
+export type Crop =
+  | "soybean"
+  | "corn"
+  | "sugarcane"
+  | "coffee"
+  | "cotton"
+  | "orange"
+  | "rice"
+  | "cassava"
+  | "banana"
+  | "tobacco"
+  | "cocoa"
+  | "tomato"
+  | "bean"
+  | "wheat";
 export type RiskLevel = "low" | "moderate" | "high" | "critical";
 export type SprayStatus = "ideal" | "caution" | "unsuitable";
 export type SprayReason = "rain" | "wind_low" | "wind_high" | "delta_t_low" | "delta_t_high";
-export type Disease = "asian_rust" | "leaf_spot" | "rust_cercospora";
+export type Disease =
+  | "asian_rust"
+  | "turcicum_blight"
+  | "orange_rust"
+  | "rust_cercospora"
+  | "ramularia"
+  | "citrus_black_spot"
+  | "rice_blast"
+  | "brown_leaf_spot"
+  | "black_sigatoka"
+  | "blue_mould"
+  | "witches_broom"
+  | "late_blight"
+  | "white_mould"
+  | "leaf_spot";
 
 export interface Place {
   name: string | null;

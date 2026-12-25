@@ -81,21 +81,94 @@ class AgronomyParams:
 
 DEFAULT_PARAMS = AgronomyParams()
 
+# Brazil's main crops by value of production, each with the foliar disease whose infection
+# is most tightly driven by leaf wetness and temperature. Ranges come from published
+# literature for each pathogen; they are NOT calibrated against field trials. Treat every
+# number here as a starting point to tune with local scouting data.
 CROP_PROFILES: dict[str, CropProfile] = {
+    # Phakopsora pachyrhizi
     "soybean": CropProfile(
         crop="soybean", disease="asian_rust",
         temp_min=10, temp_opt_low=18, temp_opt_high=26, temp_max=32,
         lwd_min=6, lwd_opt=12, gdd_base=10,
     ),
-    "wheat": CropProfile(
-        crop="wheat", disease="leaf_spot",
-        temp_min=10, temp_opt_low=20, temp_opt_high=28, temp_max=35,
-        lwd_min=8, lwd_opt=18, gdd_base=5,
+    # Exserohilum turcicum
+    "corn": CropProfile(
+        crop="corn", disease="turcicum_blight",
+        temp_min=10, temp_opt_low=18, temp_opt_high=27, temp_max=33,
+        lwd_min=6, lwd_opt=12, gdd_base=10,
     ),
+    # Puccinia kuehnii
+    "sugarcane": CropProfile(
+        crop="sugarcane", disease="orange_rust",
+        temp_min=12, temp_opt_low=20, temp_opt_high=25, temp_max=32,
+        lwd_min=8, lwd_opt=14, gdd_base=18,
+    ),
+    # Hemileia vastatrix and Cercospora coffeicola; spores land mostly on night dew
     "coffee": CropProfile(
         crop="coffee", disease="rust_cercospora",
         temp_min=12, temp_opt_low=18, temp_opt_high=24, temp_max=30,
         lwd_min=6, lwd_opt=14, gdd_base=10.5, daytime_weight=0.5,
+    ),
+    # Ramularia areola
+    "cotton": CropProfile(
+        crop="cotton", disease="ramularia",
+        temp_min=12, temp_opt_low=25, temp_opt_high=30, temp_max=35,
+        lwd_min=8, lwd_opt=16, gdd_base=15,
+    ),
+    # Phyllosticta citricarpa
+    "orange": CropProfile(
+        crop="orange", disease="citrus_black_spot",
+        temp_min=15, temp_opt_low=24, temp_opt_high=29, temp_max=35,
+        lwd_min=10, lwd_opt=18, gdd_base=13,
+    ),
+    # Pyricularia oryzae
+    "rice": CropProfile(
+        crop="rice", disease="rice_blast",
+        temp_min=12, temp_opt_low=24, temp_opt_high=28, temp_max=33,
+        lwd_min=8, lwd_opt=14, gdd_base=10,
+    ),
+    # Cercosporidium henningsii
+    "cassava": CropProfile(
+        crop="cassava", disease="brown_leaf_spot",
+        temp_min=14, temp_opt_low=22, temp_opt_high=28, temp_max=35,
+        lwd_min=8, lwd_opt=16, gdd_base=13,
+    ),
+    # Pseudocercospora fijiensis
+    "banana": CropProfile(
+        crop="banana", disease="black_sigatoka",
+        temp_min=15, temp_opt_low=25, temp_opt_high=28, temp_max=35,
+        lwd_min=8, lwd_opt=16, gdd_base=14,
+    ),
+    # Peronospora tabacina; a cool-weather, night-dew disease
+    "tobacco": CropProfile(
+        crop="tobacco", disease="blue_mould",
+        temp_min=5, temp_opt_low=15, temp_opt_high=23, temp_max=30,
+        lwd_min=6, lwd_opt=12, gdd_base=10, daytime_weight=0.6,
+    ),
+    # Moniliophthora perniciosa; basidiospores are released mostly at night
+    "cocoa": CropProfile(
+        crop="cocoa", disease="witches_broom",
+        temp_min=15, temp_opt_low=23, temp_opt_high=27, temp_max=32,
+        lwd_min=8, lwd_opt=16, gdd_base=18, daytime_weight=0.7,
+    ),
+    # Phytophthora infestans
+    "tomato": CropProfile(
+        crop="tomato", disease="late_blight",
+        temp_min=5, temp_opt_low=15, temp_opt_high=23, temp_max=28,
+        lwd_min=6, lwd_opt=10, gdd_base=10,
+    ),
+    # Sclerotinia sclerotiorum
+    "bean": CropProfile(
+        crop="bean", disease="white_mould",
+        temp_min=5, temp_opt_low=13, temp_opt_high=24, temp_max=30,
+        lwd_min=8, lwd_opt=16, gdd_base=10,
+    ),
+    # Drechslera tritici-repentis and Alternaria spp.
+    "wheat": CropProfile(
+        crop="wheat", disease="leaf_spot",
+        temp_min=10, temp_opt_low=20, temp_opt_high=28, temp_max=35,
+        lwd_min=8, lwd_opt=18, gdd_base=5,
     ),
 }  # fmt: skip
 

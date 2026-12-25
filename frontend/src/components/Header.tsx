@@ -1,7 +1,8 @@
 import { Leaf } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { CROPS, PRESETS } from "../data/presets";
+import { CROPS } from "../data/crops";
+import { PRESETS } from "../data/presets";
 import type { Crop, EtlStatus, Place, Preset } from "../types";
 import { EtlIndicator } from "./EtlIndicator";
 import { LanguageSwitcher } from "./LanguageSwitcher";

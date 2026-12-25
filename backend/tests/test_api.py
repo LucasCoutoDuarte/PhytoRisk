@@ -61,7 +61,8 @@ def test_risk_without_snapshot_returns_503(client, open_meteo):
 
 
 @pytest.mark.parametrize(
-    "params", [{"lat": 91, "lon": 0}, {"lat": 0, "lon": 181}, {"lat": 0}, POINT | {"crop": "rice"}]
+    "params",
+    [{"lat": 91, "lon": 0}, {"lat": 0, "lon": 181}, {"lat": 0}, POINT | {"crop": "sorghum"}],
 )
 def test_risk_rejects_invalid_input(client, params):
     assert client.get(f"{API}/risk", params=params).status_code == 422
