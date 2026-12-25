@@ -19,6 +19,7 @@ dist/
 backend/data/
 
 # Editors / OS
+.claude/
 .vscode/
 .idea/
 .DS_Store
