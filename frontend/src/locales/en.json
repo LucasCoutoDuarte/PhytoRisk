@@ -1,0 +1,155 @@
+{
+  "app": {
+    "tagline": "Phytosanitary and climate risk monitor",
+    "documentTitle": "PhytoRisk | Phytosanitary risk monitor",
+    "loading": "Loading data…",
+    "localTime": "Local time: {{time}}",
+    "customPoint": "Selected point",
+    "footer": "Weather data: Open-Meteo (CC BY 4.0). Indices are estimates for decision support and do not replace an agronomist's assessment."
+  },
+  "language": { "label": "Language", "pt": "Portuguese", "en": "English", "es": "Spanish" },
+  "search": {
+    "label": "Search for a city",
+    "placeholder": "Search for a city…",
+    "searching": "Searching…",
+    "empty": "No city found"
+  },
+  "controls": { "crop": "Crop", "presets": "Preset regions" },
+  "crops": { "soybean": "Soybean", "wheat": "Wheat", "coffee": "Coffee" },
+  "diseases": {
+    "asian_rust": "Asian soybean rust",
+    "leaf_spot": "Leaf spot / Alternaria",
+    "rust_cercospora": "Leaf rust / Cercospora"
+  },
+  "levels": { "low": "Low", "moderate": "Moderate", "high": "High", "critical": "Critical" },
+  "etl": {
+    "sync": "Sync",
+    "syncing": "Syncing…",
+    "never": "No runs yet",
+    "lastRun": "Last run {{when}}",
+    "details": "{{rows, number}} rows in {{latency, number}} ms",
+    "health": {
+      "healthy": "Pipeline healthy",
+      "degraded": "Last run failed",
+      "down": "Pipeline down",
+      "idle": "Pipeline idle"
+    },
+    "syncSuccess": "Data updated: {{rows, number}} rows processed.",
+    "syncFailed": "Open-Meteo did not respond. The last saved snapshot was kept."
+  },
+  "stale": "Open-Meteo is unavailable. Showing the last saved snapshot, from {{when}}.",
+  "errors": {
+    "title": "The data could not be loaded",
+    "no_snapshot": "Open-Meteo did not respond and there is no saved data for this point yet.",
+    "geocoding_unavailable": "City search is unavailable. Click the map to choose a point.",
+    "network": "Cannot reach the PhytoRisk API. Check that the backend is running.",
+    "unexpected": "Something unexpected went wrong.",
+    "retry": "Try again"
+  },
+  "units": { "mm": "mm", "hours": "h", "kmh": "km/h", "celsius": "°C", "percent": "%", "kpa": "kPa", "gdd": "°C·day" },
+  "kpi": {
+    "risk": "Disease risk today",
+    "riskScale": "out of 100",
+    "water": "7-day water balance",
+    "waterDetail": "Rain {{rain, number}} mm, ET0 {{et0, number}} mm",
+    "lwd": "Leaf wetness, 24 h",
+    "lwdDetail": "VPD now: {{vpd, number}} kPa",
+    "lwdDetailMissing": "VPD now: no data",
+    "spray": "Next spraying window",
+    "sprayDetail_one": "{{count}} ideal hour, until {{end}}",
+    "sprayDetail_other": "{{count}} ideal hours in a row, until {{end}}",
+    "sprayNone": "None",
+    "sprayNoneDetail": "No ideal window in the next 48 h"
+  },
+  "map": {
+    "title": "Monitoring map",
+    "hint": "Click the map to monitor another point.",
+    "selected": "Monitored point",
+    "noRisk": "Risk not calculated yet",
+    "risk": "{{level}} risk ({{score, number}})",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"
+  },
+  "charts": {
+    "today": "Today",
+    "history": "History",
+    "forecast": "Forecast",
+    "date": "Date",
+    "riskTitle": "14-day disease risk",
+    "riskSubtitle": "{{disease}}, index from 0 to 100",
+    "score": "Risk index",
+    "wetHours": "Continuous wetness",
+    "wetTemp": "Temperature while wet",
+    "waterTitle": "Water balance",
+    "waterSubtitle": "Rain and ET0 per day (mm)",
+    "cumulativeSubtitle": "Running balance over the period (mm)",
+    "rain": "Rain",
+    "et0": "ET0",
+    "balance": "Daily balance",
+    "cumulative": "Running balance"
+  },
+  "spray": {
+    "title": "Spraying window, next 48 h",
+    "subtitle": "Ideal: wind from 3 to 10 km/h, Delta T from 2 to 8 °C and no rain.",
+    "day": "Day",
+    "status": { "ideal": "Ideal", "caution": "Caution", "unsuitable": "Unsuitable" },
+    "wind": "Wind",
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "deltaT": "Delta T",
+    "rain": "Rain",
+    "reasons": {
+      "rain": "Rain expected",
+      "wind_low": "Light wind: thermal inversion risk",
+      "wind_high": "Strong wind: drift risk",
+      "delta_t_low": "Low Delta T: droplets dry slowly",
+      "delta_t_high": "High Delta T: droplets evaporate"
+    }
+  },
+  "alerts": {
+    "title": "Alerts",
+    "empty": "No alerts for this point. Conditions are within limits.",
+    "period": { "observed": "last", "forecast": "next" },
+    "disease_risk": {
+      "title": "{{disease}}: {{level}} risk in the next {{horizon_hours, number}} h",
+      "body": "Peak expected on {{date}}, with an index of {{score, number}}. That is {{wet_hours, number}} h of continuous wetness at {{temperature, number}} °C on average.",
+      "action": "Scout the field and review crop protection with your agronomist."
+    },
+    "water_deficit": {
+      "title": "Water deficit of {{balance, number}} mm over the {{period}} {{days, number}} days",
+      "body": "Rain adds up to {{precipitation, number}} mm against {{et0, number}} mm of reference evapotranspiration.",
+      "action": "Check soil moisture and review irrigation."
+    },
+    "spray_drift": {
+      "title": "Drift risk in {{hours, number}} of the next 48 h",
+      "body": "Wind exceeds {{limit, number}} km/h, peaking at {{peak, number}} km/h.",
+      "action": "Keep applications to the hours marked as ideal."
+    },
+    "spray_evaporation": {
+      "title": "Droplet evaporation in {{hours, number}} of the next 48 h",
+      "body": "Delta T exceeds {{limit, number}} °C, peaking at {{peak, number}} °C.",
+      "action": "Avoid the hottest, driest hours or use coarser droplets."
+    },
+    "no_spray_window": {
+      "title": "No ideal spraying window",
+      "body": "No period of {{min_hours, number}} h in a row combines suitable wind, Delta T and no rain in the next {{hours, number}} h.",
+      "action": "Postpone the application if you can and check the next update."
+    }
+  },
+  "table": {
+    "title": "Processed daily series",
+    "show": "Show table",
+    "hide": "Hide table",
+    "exportCsv": "Download CSV",
+    "exportJson": "Download JSON",
+    "tempRange": "Min/max temp. (°C)",
+    "lwd": "Leaf wetness (h)",
+    "risk": "Risk",
+    "rain": "Rain (mm)",
+    "et0": "ET0 (mm)",
+    "cumulative": "Running balance (mm)",
+    "vpd": "Mean VPD (kPa)",
+    "gdd": "Accum. GDD (°C·day)"
+  }
+}

@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-forest-50: #eff6f1;
+  --color-forest-100: #d9eae0;
+  --color-forest-300: #8fc3a4;
+  --color-forest-600: #22704a;
+  --color-forest-700: #1b5a3c;
+  --color-forest-800: #174a33;
+  --color-forest-900: #143d2b;
+
+  --color-page: #f4f6f5;
+  --color-ink: #1b2624;
+  --color-muted: #56635f;
+  --color-line: #dfe5e2;
+
+  /* Severity scale. Always shown together with an icon or a label. */
+  --color-low: #1f8a4c;
+  --color-moderate: #f0b429;
+  --color-high: #e8702a;
+  --color-critical: #bf2c2f;
+
+  /* Chart series */
+  --color-rain: #257de0;
+  --color-et0: #f47230;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest-600);
+    outline-offset: 2px;
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  /* Keeps Leaflet's internal z-indexes below the header dropdown. */
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "app": {
+    "tagline": "Monitor de risco fitossanitário e climático",
+    "documentTitle": "PhytoRisk | Monitor de risco fitossanitário",
+    "loading": "Carregando dados…",
+    "localTime": "Hora local: {{time}}",
+    "customPoint": "Ponto selecionado",
+    "footer": "Dados meteorológicos: Open-Meteo (CC BY 4.0). Índices estimados para apoio à decisão; não substituem a avaliação de um engenheiro agrônomo."
+  },
+  "language": { "label": "Idioma", "pt": "Português", "en": "Inglês", "es": "Espanhol" },
+  "search": {
+    "label": "Buscar município",
+    "placeholder": "Buscar município…",
+    "searching": "Buscando…",
+    "empty": "Nenhum município encontrado"
+  },
+  "controls": { "crop": "Cultura", "presets": "Regiões prontas" },
+  "crops": { "soybean": "Soja", "wheat": "Trigo", "coffee": "Café" },
+  "diseases": {
+    "asian_rust": "Ferrugem asiática",
+    "leaf_spot": "Manchas foliares / Alternaria",
+    "rust_cercospora": "Ferrugem / Cercosporiose"
+  },
+  "levels": { "low": "Baixo", "moderate": "Moderado", "high": "Alto", "critical": "Crítico" },
+  "etl": {
+    "sync": "Sincronizar",
+    "syncing": "Sincronizando…",
+    "never": "Nenhuma coleta ainda",
+    "lastRun": "Última coleta {{when}}",
+    "details": "{{rows, number}} linhas em {{latency, number}} ms",
+    "health": {
+      "healthy": "Pipeline saudável",
+      "degraded": "Última coleta falhou",
+      "down": "Pipeline indisponível",
+      "idle": "Pipeline aguardando"
+    },
+    "syncSuccess": "Dados atualizados: {{rows, number}} linhas processadas.",
+    "syncFailed": "A Open-Meteo não respondeu. O último snapshot salvo foi mantido."
+  },
+  "stale": "A Open-Meteo está indisponível. Exibindo o último snapshot salvo, de {{when}}.",
+  "errors": {
+    "title": "Não foi possível carregar os dados",
+    "no_snapshot": "A Open-Meteo não respondeu e ainda não há dados salvos para este ponto.",
+    "geocoding_unavailable": "A busca de municípios está indisponível. Clique no mapa para escolher um ponto.",
+    "network": "Sem conexão com a API do PhytoRisk. Verifique se o backend está em execução.",
+    "unexpected": "Ocorreu um erro inesperado.",
+    "retry": "Tentar novamente"
+  },
+  "units": { "mm": "mm", "hours": "h", "kmh": "km/h", "celsius": "°C", "percent": "%", "kpa": "kPa", "gdd": "°C·dia" },
+  "kpi": {
+    "risk": "Risco fitossanitário hoje",
+    "riskScale": "de 100",
+    "water": "Balanço hídrico 7 dias",
+    "waterDetail": "Chuva {{rain, number}} mm, ET0 {{et0, number}} mm",
+    "lwd": "Molhamento foliar 24 h",
+    "lwdDetail": "VPD agora: {{vpd, number}} kPa",
+    "lwdDetailMissing": "VPD agora: sem dado",
+    "spray": "Próxima janela de pulverização",
+    "sprayDetail_one": "{{count}} hora ideal, até {{end}}",
+    "sprayDetail_other": "{{count}} horas ideais seguidas, até {{end}}",
+    "sprayNone": "Nenhuma",
+    "sprayNoneDetail": "Sem janela ideal nas próximas 48 h"
+  },
+  "map": {
+    "title": "Mapa de monitoramento",
+    "hint": "Clique no mapa para monitorar outro ponto.",
+    "selected": "Ponto monitorado",
+    "noRisk": "Risco ainda não calculado",
+    "risk": "Risco {{level}} ({{score, number}})",
+    "zoomIn": "Aproximar",
+    "zoomOut": "Afastar",
+    "attribution": "© colaboradores do <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+  },
+  "charts": {
+    "today": "Hoje",
+    "history": "Histórico",
+    "forecast": "Previsão",
+    "date": "Data",
+    "riskTitle": "Risco fitossanitário em 14 dias",
+    "riskSubtitle": "{{disease}}, índice de 0 a 100",
+    "score": "Índice de risco",
+    "wetHours": "Molhamento contínuo",
+    "wetTemp": "Temperatura no molhamento",
+    "waterTitle": "Balanço hídrico",
+    "waterSubtitle": "Chuva e ET0 por dia (mm)",
+    "cumulativeSubtitle": "Saldo acumulado no período (mm)",
+    "rain": "Chuva",
+    "et0": "ET0",
+    "balance": "Saldo do dia",
+    "cumulative": "Saldo acumulado"
+  },
+  "spray": {
+    "title": "Janela de pulverização, próximas 48 h",
+    "subtitle": "Ideal: vento de 3 a 10 km/h, Delta T de 2 a 8 °C e sem chuva.",
+    "day": "Dia",
+    "status": { "ideal": "Ideal", "caution": "Atenção", "unsuitable": "Imprópria" },
+    "wind": "Vento",
+    "temperature": "Temperatura",
+    "humidity": "Umidade",
+    "deltaT": "Delta T",
+    "rain": "Chuva",
+    "reasons": {
+      "rain": "Chuva prevista",
+      "wind_low": "Vento fraco: risco de inversão térmica",
+      "wind_high": "Vento forte: risco de deriva",
+      "delta_t_low": "Delta T baixo: gotas demoram a secar",
+      "delta_t_high": "Delta T alto: evaporação das gotas"
+    }
+  },
+  "alerts": {
+    "title": "Alertas",
+    "empty": "Nenhum alerta para este ponto. As condições estão dentro dos limites.",
+    "period": { "observed": "últimos", "forecast": "próximos" },
+    "disease_risk": {
+      "title": "{{disease}}: risco {{level}} nas próximas {{horizon_hours, number}} h",
+      "body": "Pico previsto para {{date}}, com índice {{score, number}}. São {{wet_hours, number}} h de molhamento contínuo a {{temperature, number}} °C em média.",
+      "action": "Vistorie o talhão e avalie a proteção com o responsável técnico."
+    },
+    "water_deficit": {
+      "title": "Déficit hídrico de {{balance, number}} mm nos {{period}} {{days, number}} dias",
+      "body": "A chuva soma {{precipitation, number}} mm e a evapotranspiração de referência, {{et0, number}} mm.",
+      "action": "Verifique a umidade do solo e revise o manejo de irrigação."
+    },
+    "spray_drift": {
+      "title": "Risco de deriva em {{hours, number}} das próximas 48 h",
+      "body": "O vento passa de {{limit, number}} km/h, com pico de {{peak, number}} km/h.",
+      "action": "Concentre as aplicações nas horas marcadas como ideais."
+    },
+    "spray_evaporation": {
+      "title": "Evaporação de gotas em {{hours, number}} das próximas 48 h",
+      "body": "O Delta T passa de {{limit, number}} °C, com pico de {{peak, number}} °C.",
+      "action": "Evite as horas mais quentes e secas ou use gotas mais grossas."
+    },
+    "no_spray_window": {
+      "title": "Sem janela ideal de pulverização",
+      "body": "Nenhum período de {{min_hours, number}} h seguidas reúne vento, Delta T e ausência de chuva nas próximas {{hours, number}} h.",
+      "action": "Adie a aplicação, se possível, e acompanhe a próxima atualização."
+    }
+  },
+  "table": {
+    "title": "Série diária tratada",
+    "show": "Ver tabela",
+    "hide": "Ocultar tabela",
+    "exportCsv": "Baixar CSV",
+    "exportJson": "Baixar JSON",
+    "tempRange": "Temp. mín./máx. (°C)",
+    "lwd": "Molhamento (h)",
+    "risk": "Risco",
+    "rain": "Chuva (mm)",
+    "et0": "ET0 (mm)",
+    "cumulative": "Saldo acum. (mm)",
+    "vpd": "VPD médio (kPa)",
+    "gdd": "GDD acum. (°C·dia)"
+  }
+}
